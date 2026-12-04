@@ -9,6 +9,7 @@ export interface Handlers {
   showAll(): void;
   clear(): void;
   highlight(index: number): void;
+  exportReport(format: "md" | "json"): void;
 }
 
 const T = {
@@ -18,6 +19,8 @@ const T = {
     showAll: "Resaltar todo",
     clear: "Quitar resaltado",
     show: "Ver",
+    exportMd: "Exportar .md",
+    exportJson: "JSON",
     checked: (n: number, ms: number) => `${n} elementos revisados en ${ms} ms`,
     none: "¡Sin problemas automáticos! Revisa también con teclado y lector de pantalla.",
     howToFix: "Cómo corregirlo:",
@@ -32,6 +35,8 @@ const T = {
     showAll: "Highlight all",
     clear: "Clear highlights",
     show: "Show",
+    exportMd: "Export .md",
+    exportJson: "JSON",
     checked: (n: number, ms: number) => `${n} elements checked in ${ms} ms`,
     none: "No automatic issues! Also test with a keyboard and a screen reader.",
     howToFix: "How to fix:",
@@ -118,6 +123,8 @@ export function renderReport(root: HTMLElement, report: Report, lang: Lang, on: 
     button(t.rerun, on.rerun, true),
     report.issues.length > 0 && button(t.showAll, on.showAll),
     report.issues.length > 0 && button(t.clear, on.clear),
+    button(t.exportMd, () => on.exportReport("md")),
+    button(t.exportJson, () => on.exportReport("json")),
   );
 
   const groups = groupByRule(report.issues).map(([rule, issues], i) => {

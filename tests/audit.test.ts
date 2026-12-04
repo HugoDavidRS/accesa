@@ -1,5 +1,5 @@
 import { audit, score } from "../src/core/audit";
-import { countBySeverity, groupByRule, toJSON, toMarkdown } from "../src/core/export";
+import { countBySeverity, fileName, groupByRule, toJSON, toMarkdown } from "../src/core/export";
 import { detectLang, issueDetail, ruleText, severityText } from "../src/core/i18n";
 import { RULES, RULES_BY_ID } from "../src/core/rules";
 import type { Rule } from "../src/core/types";
@@ -104,5 +104,19 @@ describe("exportación e idiomas", () => {
     expect(issueDetail({ ...base, rule: "tabindex-positive", data: { tabindex: "2" } }, "es")).toBe('tabindex="2"');
     expect(issueDetail({ ...base, rule: "html-lang", data: { lang: "x" } }, "es")).toContain("no es válido");
     expect(issueDetail({ ...base, rule: "image-alt", data: {} }, "es")).toBe("");
+  });
+});
+
+describe("fileName", () => {
+  it("usa el dominio y la fecha", () => {
+    const base = audit(page("<h1>x</h1>")).report;
+    const date = "2026-12-04T10:00:00.000Z";
+    expect(fileName({ ...base, url: "https://www.ejemplo.com/a?b", date }, "md")).toBe(
+      "accesa-www.ejemplo.com-2026-12-04.md",
+    );
+    expect(fileName({ ...base, url: "file:///C:/sitio/index.html", date }, "json")).toBe(
+      "accesa-pagina-2026-12-04.json",
+    );
+    expect(fileName({ ...base, url: "no es url", date }, "md")).toBe("accesa-pagina-2026-12-04.md");
   });
 });

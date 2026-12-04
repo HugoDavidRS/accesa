@@ -3,3 +3,4 @@ dist/
 coverage/
 *.zip
 .DS_Store
+dist-firefox/
