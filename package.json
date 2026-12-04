@@ -1,6 +1,6 @@
 {
   "name": "accesa",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "description": "Extensión de navegador que audita la accesibilidad de cualquier página web (WCAG 2.2).",
   "license": "MIT",
@@ -17,7 +17,8 @@
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "zip": "node scripts/zip.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "e2e": "node e2e/extension.e2e.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -27,6 +28,7 @@
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
+    "playwright": "^1.63.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
