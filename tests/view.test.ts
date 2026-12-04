@@ -5,7 +5,7 @@ import { page } from "./helpers";
 function setup(body: string) {
   const { report } = audit(page(body));
   const root = document.createElement("main");
-  const on = { rerun: vi.fn(), showAll: vi.fn(), clear: vi.fn(), highlight: vi.fn() };
+  const on = { rerun: vi.fn(), showAll: vi.fn(), clear: vi.fn(), highlight: vi.fn(), exportReport: vi.fn() };
   return { report, root, on };
 }
 
@@ -38,7 +38,9 @@ describe("popup", () => {
     const { report, root, on } = setup(`<h1>Todo bien</h1>`);
     renderReport(root, report, "en", on);
     expect(root.textContent).toContain("No automatic issues");
-    expect(root.querySelectorAll("button")).toHaveLength(1); // solo "Check again"
+    expect(root.querySelectorAll("button")).toHaveLength(3); // analizar y exportar
+    (root.querySelectorAll("button")[1] as HTMLButtonElement).click();
+    expect(on.exportReport).toHaveBeenCalledWith("md");
     renderLoading(root, "es");
     expect(root.textContent).toBe("Analizando la página…");
     renderError(root, "es");

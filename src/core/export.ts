@@ -72,3 +72,14 @@ export function toMarkdown(report: Report, lang: Lang): string {
 export function toJSON(report: Report): string {
   return JSON.stringify(report, null, 2);
 }
+
+/** Nombre de archivo a partir del dominio y la fecha: accesa-ejemplo.com-2026-12-04.md */
+export function fileName(report: Report, ext: string): string {
+  let host = "pagina";
+  try {
+    host = new URL(report.url).hostname || host;
+  } catch {
+    // URL vacía o inválida: se queda el nombre genérico
+  }
+  return `accesa-${host.replace(/[^\w.-]/g, "_")}-${report.date.slice(0, 10)}.${ext}`;
+}
