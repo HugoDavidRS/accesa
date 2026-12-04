@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "Accesa: auditor de accesibilidad" },
+  "extDescription": { "message": "Revisa la accesibilidad de cualquier página (WCAG 2.2) y resalta cada problema en pantalla. Sin enviar datos a ningún servidor." },
+  "actionTitle": { "message": "Analizar la accesibilidad de esta página" }
+}

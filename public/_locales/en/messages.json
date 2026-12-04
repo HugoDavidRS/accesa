@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "Accesa: accessibility checker" },
+  "extDescription": { "message": "Checks the accessibility of any page (WCAG 2.2) and highlights every issue on screen. No data ever leaves your browser." },
+  "actionTitle": { "message": "Check the accessibility of this page" }
+}

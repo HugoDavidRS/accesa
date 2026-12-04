@@ -14,6 +14,11 @@ export default tseslint.config(
     },
   },
   {
+    files: ["e2e/**", "scripts/**"],
+    languageOptions: { globals: { chrome: "readonly" } },
+    rules: { "no-console": "off" },
+  },
+  {
     files: ["tests/**"],
     rules: { "@typescript-eslint/no-non-null-assertion": "off" },
   },

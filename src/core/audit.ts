@@ -9,16 +9,19 @@ export interface AuditResult {
 }
 
 /**
- * Puntuación de 0 a 100. Cada regla con fallos resta su peso por gravedad multiplicado
- * por (1 + log2 n): el primer fallo pesa más que el décimo, así una página con 40
- * imágenes sin alt no queda en 0 por esa sola regla.
+ * Puntuación de 0 a 100 al estilo Lighthouse: porcentaje de reglas que pasan, ponderado
+ * por gravedad (crítico 10, grave 6, moderado 3, menor 1). Una regla falla con uno o
+ * con cuarenta hallazgos: el número de casos se ve en el detalle, no en la nota.
  */
 export function score(counts: Map<Rule, number>): number {
-  let penalty = 0;
+  let total = 0;
+  let passed = 0;
   for (const [rule, n] of counts) {
-    if (n > 0) penalty += SEVERITY_WEIGHT[rule.severity] * (1 + Math.log2(n));
+    const weight = SEVERITY_WEIGHT[rule.severity];
+    total += weight;
+    if (n === 0) passed += weight;
   }
-  return Math.max(0, Math.round(100 - penalty));
+  return total === 0 ? 100 : Math.round((passed / total) * 100);
 }
 
 export function audit(doc: Document, rules: readonly Rule[] = RULES): AuditResult {
