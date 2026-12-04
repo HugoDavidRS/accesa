@@ -1,6 +1,6 @@
 {
   "name": "accesa",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Extensión de navegador que audita la accesibilidad de cualquier página web (WCAG 2.2).",
   "license": "MIT",
