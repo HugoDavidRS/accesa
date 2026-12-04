@@ -13,4 +13,8 @@ export default tseslint.config(
       eqeqeq: "error",
     },
   },
+  {
+    files: ["tests/**"],
+    rules: { "@typescript-eslint/no-non-null-assertion": "off" },
+  },
 );
