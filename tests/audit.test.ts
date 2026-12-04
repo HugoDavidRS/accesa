@@ -56,13 +56,15 @@ describe("audit", () => {
 });
 
 describe("score", () => {
-  it("resta más por el primer fallo que por los siguientes", () => {
-    const img = RULES_BY_ID["image-alt"];
-    expect(score(new Map([[img, 0]]))).toBe(100);
-    expect(score(new Map([[img, 1]]))).toBe(90);
-    expect(score(new Map([[img, 2]]))).toBe(80);
-    expect(score(new Map([[img, 8]]))).toBe(60);
-    expect(score(new Map(RULES.map((r) => [r, 50])))).toBe(0);
+  it("es el porcentaje de reglas que pasan, ponderado por gravedad", () => {
+    const img = RULES_BY_ID["image-alt"]; // crítico, peso 10
+    const h1 = RULES_BY_ID["page-has-h1"]; // moderado, peso 3
+    expect(score(new Map())).toBe(100);
+    expect(score(new Map([[img, 0], [h1, 0]]))).toBe(100);
+    expect(score(new Map([[img, 0], [h1, 5]]))).toBe(77); // 10 / 13
+    expect(score(new Map([[img, 1], [h1, 0]]))).toBe(23); // 3 / 13
+    expect(score(new Map([[img, 40], [h1, 0]]))).toBe(23); // el conteo no cambia la nota
+    expect(score(new Map(RULES.map((r) => [r, 1])))).toBe(0);
   });
 });
 
