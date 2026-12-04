@@ -2,6 +2,15 @@
 
 Todas las versiones siguen [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.2.0] - 2026-12-04
+
+### Agregado
+- Exportar el reporte en Markdown (listo para pegar en un issue o PR) o en JSON.
+- Atajo de teclado `Alt+Shift+A` para analizar la página sin usar el ratón.
+- Versión para Firefox 128+ (`npm run build:firefox`).
+- `npm run zip`: paquetes `.zip` reproducibles para Chrome Web Store, Edge Add-ons y
+  addons.mozilla.org.
+
 ## [0.1.0] - 2026-12-04
 
 ### Agregado
